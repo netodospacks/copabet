@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>Copa Bet - Sinais e Análises Profissionais</title>
+<meta name="description" content="Acesse o seleto grupo Copa Bet. Análises profissionais, sinais em tempo real e os melhores greens da Copa."/>
+
+<!-- Open Graph / Facebook / WhatsApp -->
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="Copa Bet - Sinais e Análises"/>
+<meta property="og:description" content="Acesse o seleto grupo Copa Bet. Análises profissionais e os melhores sinais da Copa."/>
+<meta property="og:image" content="/stadium_gold.png"/>
+<meta property="og:image:width" content="1024"/>
+<meta property="og:image:height" content="1024"/>
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Copa Bet - Sinais e Análises"/>
+<meta name="twitter:description" content="Acesse o seleto grupo Copa Bet. Análises profissionais e sinais ao vivo."/>
+<meta name="twitter:image" content="/stadium_gold.png"/>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.cdnfonts.com/css/lemon-milk" rel="stylesheet"/>
+<style>
+  :root {
+    --gold-main: #d4af37;
+    --gold-light: #f3e5ab;
+    --gold-dark: #aa8c2c;
+    --bg-dark: #05080f;
+    --panel-bg: rgba(15, 20, 30, 0.7);
+  }
+  
+  html, body {
+    width: 100%;
+    overflow-x: hidden;
+    position: relative;
+    /* Bloqueia o zoom tátil no mobile (iOS/Android) mantendo apenas a rolagem vertical */
+    touch-action: pan-y;
+  }
+  body {
+    background-color: var(--bg-dark);
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+  }
+
+  @media print { body { display: none !important; } }
+
+  .font-bebas { font-family: 'Bebas Neue', cursive; letter-spacing: 1px; }
+  .font-lemon { font-family: 'LEMON MILK', sans-serif; }
+
+  /* ANIMAÇÕES DINÂMICAS MULTIDIRECIONAIS (Mais lentas) */
+  .reveal-up, .reveal-left, .reveal-right, .reveal-scale {
+    opacity: 0;
+    transition: all 1.8s cubic-bezier(0.25, 1, 0.3, 1);
+  }
+  
+  .reveal-up { transform: translateY(70px); }
+  .reveal-left { transform: translateX(-80px); }
+  .reveal-right { transform: translateX(80px); }
+  .reveal-scale { transform: scale(0.85); }
+
+  .reveal-up.active, .reveal-left.active, .reveal-right.active, .reveal-scale.active {
+    opacity: 1;
+    transform: translate(0) scale(1);
+  }
+
+  .bg-stadium {
+    /* Margens negativas extremas para evitar que a imagem redimensione quando a barra do navegador some */
+    position: fixed; top: -100px; bottom: -100px; left: 0; right: 0; z-index: -2;
+    background-image: url('stadium_gold.png');
+    background-size: cover; background-position: center; background-repeat: no-repeat;
+    filter: brightness(0.85);
+  }
+  
+  .bg-overlay {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: -1;
+    background: linear-gradient(to bottom, rgba(5,8,15,0.85) 0%, rgba(5,8,15,0.6) 50%, rgba(5,8,15,0.95) 100%);
+  }
+
+  /* SISTEMA DE PARTÍCULAS 3D (Fagulhas Douradas e Verdes Neon) */
+  .particles, .particles2, .particles3 {
+    position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: -1;
+    pointer-events: none;
+  }
+
+  /* Fagulhas Douradas (Próximas) */
+  .particles {
+    background-image: radial-gradient(circle, rgba(212, 175, 55, 0.9) 1.5px, transparent 2px);
+    background-size: 90px 90px;
+    animation: floating1 25s linear infinite;
+    opacity: 0.7;
+    filter: drop-shadow(0 0 4px rgba(212, 175, 55, 1));
+  }
+  
+  /* Fagulhas Verdes Neon (Médias) */
+  .particles2 {
+    background-image: radial-gradient(circle, rgba(34, 197, 94, 0.6) 2.5px, transparent 3px);
+    background-size: 140px 140px;
+    animation: floating2 35s linear infinite;
+    opacity: 0.5;
+    filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.9));
+  }
+  
+  /* Poeira Estelar Branca (Ao fundo) */
+  .particles3 {
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.4) 1px, transparent 1px);
+    background-size: 55px 55px;
+    animation: floating3 18s linear infinite;
+    opacity: 0.3;
+  }
+
+  @keyframes floating1 { 0% { background-position: 0 0; } 100% { background-position: 450px -900px; } }
+  @keyframes floating2 { 0% { background-position: 0 0; } 100% { background-position: -350px -1400px; } }
+  @keyframes floating3 { 0% { background-position: 0 0; } 100% { background-position: 250px -550px; } }
+
+  @keyframes pulse-gold {
+    0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.4), 0 0 40px rgba(212, 175, 55, 0.1); transform: scale(1); }
+    50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.8), 0 0 70px rgba(212, 175, 55, 0.4); transform: scale(1.03); }
+  }
+
+  .btn-cta {
+    background: linear-gradient(135deg, var(--gold-main), var(--gold-light), var(--gold-main));
+    color: var(--bg-dark);
+    animation: pulse-gold 2.5s ease-in-out infinite;
+    transition: all 0.3s ease;
+    background-size: 200% auto; text-transform: uppercase;
+  }
+  .btn-cta:hover {
+    animation: none; transform: scale(1.06);
+    box-shadow: 0 0 60px rgba(212, 175, 55, 1); background-position: right center;
+  }
+
+  .btn-cta-green {
+    background: linear-gradient(135deg, #16a34a, #22c55e, #16a34a);
+    color: #ffffff;
+    box-shadow: 0 0 30px rgba(34,197,94,0.5);
+    animation: pulse-green 2s infinite;
+  }
+  @keyframes pulse-green {
+    0%, 100% { box-shadow: 0 0 20px rgba(34,197,94,0.4); transform: scale(1); }
+    50% { box-shadow: 0 0 40px rgba(34,197,94,0.8); transform: scale(1.03); }
+  }
+
+  .gold-text {
+    background: linear-gradient(135deg, var(--gold-main), var(--gold-light));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+
+  .card-panel {
+    background: var(--panel-bg); backdrop-filter: blur(14px);
+    border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 1.5rem;
+    transition: all 0.4s; box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+
+  .logo-wrapper {
+    width: 250px;
+    max-width: 65vw;
+    /* Empurra a logo 35px para baixo, longe do topo */
+    margin: 35px auto -50px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .logo-wrapper img { 
+    width: 100%; 
+    height: auto;
+    object-fit: contain;
+    mix-blend-mode: screen;
+    opacity: 0.85;
+    animation: logoPulse 5s linear infinite;
+    transform-origin: center;
+  }
+  
+  @keyframes logoPulse {
+    0%, 93%, 97%, 100% {
+      opacity: 0.85;
+      filter: none;
+      transform: scale(1);
+    }
+    95% {
+      /* Flash de ouro explosivo: Aumenta sutilmente e emite luz dourada/quente */
+      opacity: 1;
+      transform: scale(1.04);
+      filter: 
+        drop-shadow(0 0 15px rgba(255,215,0,1)) 
+        drop-shadow(0 0 40px rgba(255,215,0,0.8))
+        brightness(1.3);
+    }
+  }
+  
+  /* MODO BRASIL HYPE */
+  @keyframes brazilHype {
+    0%, 100% { box-shadow: 0 0 30px rgba(34, 197, 94, 0.6), inset 0 0 15px rgba(255, 215, 0, 0.4); transform: scale(1); }
+    50% { box-shadow: 0 0 60px rgba(255, 215, 0, 0.9), inset 0 0 30px rgba(34, 197, 94, 0.8); transform: scale(1.03); }
+  }
+  .brazil-mode {
+    background: linear-gradient(135deg, rgba(21, 128, 61, 0.95) 0%, rgba(202, 138, 4, 0.95) 100%) !important;
+    border: 2px solid #FDE047 !important;
+    animation: brazilHype 1.5s infinite !important;
+  }
+
+  /* Efeito da Taça da Copa */
+  .trophy-wrapper {
+    filter: drop-shadow(0 5px 15px rgba(0,0,0,0.8)) drop-shadow(0 0 30px rgba(212,175,55,0.6));
+    /* Animação removida conforme solicitado */
+  }
+
+  /* Animações do Chat */
+  .chat-msg { display: none; animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.8) translateY(20px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+  
+  .typing-indicator { display: none; padding: 10px 15px; background: rgba(255,255,255,0.05); border-radius: 20px; width: fit-content; margin-bottom: 10px; }
+  .typing-indicator span { display: inline-block; width: 6px; height: 6px; background-color: #d4af37; border-radius: 50%; margin: 0 2px; animation: bounce 1.4s infinite ease-in-out both; }
+  .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+  .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+  @keyframes bounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+  
+  .typing-indicator.right { margin-left: auto; background: rgba(212,175,55,0.1); }
+  .typing-indicator.left { margin-right: auto; }
+</style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+<div class="bg-stadium" id="parallax-bg"></div>
+<div class="bg-overlay"></div>
+<div class="particles"></div>
+<div class="particles2"></div>
+<div class="particles3"></div>
+
+<!-- HEADER -->
+<header class="pt-2 pb-2 relative z-10 reveal-scale active">
+  <div class="max-w-5xl mx-auto px-4 flex flex-col items-center gap-0">
+    
+    <div class="relative flex items-center justify-center">
+      <div class="logo-wrapper z-10">
+        <img src="LOGO2.PNG" alt="Copa Bet Logo"/>
+      </div>
+    </div>
+
+    <div class="inline-flex items-center gap-2 rounded-full px-6 py-2 border border-yellow-600/40 bg-black/60 backdrop-blur-md shadow-lg">
+      <span class="w-3 h-3 rounded-full bg-yellow-500 animate-pulse"></span>
+      <span class="text-yellow-500 font-lemon text-xs tracking-widest">ACESSO 100% GRATUITO</span>
+    </div>
+  </div>
+</header>
+
+<!-- BANNER DINÂMICO DE PRÓXIMO JOGO ÚNICO -->
+<section class="relative z-10 px-4 pt-4 pb-2 reveal-up">
+  <div class="max-w-3xl mx-auto">
+    <div id="dynamic-match-banner" class="hidden rounded-2xl bg-gradient-to-r from-yellow-900/80 to-green-900/80 border border-yellow-500/50 p-6 text-center backdrop-blur-md shadow-[0_0_30px_rgba(34,197,94,0.3)]">
+      <div class="inline-block bg-red-600 text-white font-bebas px-3 py-1 rounded mb-4 text-lg animate-pulse shadow-md">🚨 PRÓXIMO JOGO DA COPA</div>
+      
+      <div id="match-list" class="flex flex-col gap-2 mb-5 text-left mx-auto max-w-sm w-full">
+        <!-- JS injeta o único próximo jogo aqui -->
+      </div>
+      
+      <p class="font-lemon text-xs md:text-sm text-yellow-300 mb-4 tracking-wide drop-shadow-sm">Receba o bilhete pronto para essa partida!</p>
+      <a href="https://chat.whatsapp.com/D0TG9YZHe5c1ACdXKNg7UK" target="_blank" class="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-400 text-black font-black uppercase px-6 py-4 rounded-xl transition-all w-full sm:w-auto shadow-lg hover:scale-105">
+        PEGAR PALPITE AGORA
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- HERO -->
+<section class="relative z-10 flex flex-col items-center justify-center text-center px-4 py-8 min-h-[50vh]">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="font-bebas text-6xl md:text-8xl leading-[0.9] mb-6 drop-shadow-[0_10px_10px_rgba(0,0,0,0.8)] reveal-left">
+      COPIE OS SINAIS DA<br/>
+      <span class="gold-text">COPA DO MUNDO 2026</span>
+    </h1>
+    <p class="font-lemon text-sm md:text-base mb-10 text-gray-300 max-w-2xl mx-auto leading-relaxed tracking-wide drop-shadow-md reveal-right">
+      Receba diariamente no seu celular os palpites com maior chance de Green para os jogos da Copa. Análises profissionais, 100% gratuitas.
+    </p>
+    <div class="flex flex-col items-center reveal-up">
+      <a href="https://chat.whatsapp.com/D0TG9YZHe5c1ACdXKNg7UK" target="_blank" class="btn-cta flex items-center justify-center gap-3 font-lemon text-sm md:text-lg px-10 py-6 rounded-2xl w-full sm:w-auto font-black">
+        🟢 QUERO ENTRAR NO GRUPO GRÁTIS
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFÍCIOS -->
+<section class="py-10 md:py-16 px-2 md:px-4 relative z-10 overflow-hidden">
+  <div class="max-w-6xl mx-auto grid grid-cols-3 gap-2 md:gap-8">
+    <div class="card-panel p-3 md:p-8 text-center reveal-left flex flex-col justify-start items-center">
+      <h3 class="font-bebas text-[1.1rem] md:text-4xl mb-1 md:mb-3 gold-text tracking-wide leading-tight">ANÁLISES LIVE</h3>
+      <p class="text-[9px] md:text-base text-gray-300 font-medium leading-tight">Estatísticas e histórico real de confrontos.</p>
+    </div>
+    <div class="card-panel p-3 md:p-8 text-center reveal-up flex flex-col justify-start items-center">
+      <h3 class="font-bebas text-[1.1rem] md:text-4xl mb-1 md:mb-3 gold-text tracking-wide leading-tight">GESTÃO BANCA</h3>
+      <p class="text-[9px] md:text-base text-gray-300 font-medium leading-tight">Proteja o capital com métodos testados.</p>
+    </div>
+    <div class="card-panel p-3 md:p-8 text-center reveal-right flex flex-col justify-start items-center">
+      <h3 class="font-bebas text-[1.1rem] md:text-4xl mb-1 md:mb-3 gold-text tracking-wide leading-tight">ALTA TAXA</h3>
+      <p class="text-[9px] md:text-base text-gray-300 font-medium leading-tight">Resultados e greens com transparência.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF CHAT ANIMADO -->
+<section class="py-16 px-4 relative z-10 overflow-hidden">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12 reveal-scale">
+      <h2 class="font-bebas text-5xl md:text-6xl mb-2 drop-shadow-lg">ACOMPANHAMENTO <span class="gold-text">AO VIVO</span></h2>
+      <p class="font-lemon text-xs md:text-sm text-gray-400 tracking-widest">VEJA COMO ENVIAMOS OS SINAIS NO GRUPO FREE</p>
+    </div>
+
+    <div class="max-w-2xl mx-auto card-panel p-0 overflow-hidden border border-yellow-600/30 flex flex-col reveal-up" id="chat-section">
+      <div class="px-5 py-4 bg-black/80 border-b border-white/5 flex items-center gap-4">
+        <div class="w-12 h-12 rounded-full border-2 border-yellow-500/80 overflow-hidden flex items-center justify-center bg-[#05080f]">
+          <img src="LOGO.PNG" class="w-full h-full object-cover scale-110" alt="Logo Icon"/>
+        </div>
+        <div>
+          <div class="font-lemon text-xs md:text-sm text-white tracking-widest">COPA BET FREE</div>
+          <div class="text-xs text-green-400 font-bold flex items-center gap-1 mt-0.5">
+            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+            Online Agora
+          </div>
+        </div>
+      </div>
+      
+      <!-- Area de Mensagens -->
+      <div class="p-6 space-y-4 bg-black/50 min-h-[400px] flex flex-col" id="chat-container">
+        
+        <div class="typing-indicator right" id="typing-ind">
+          <span></span><span></span><span></span>
+        </div>
+
+        <!-- Msg 1: Análise (Admin enviando - DIREITA) -->
+        <div class="chat-msg" id="msg-1">
+          <div class="flex flex-col gap-1 max-w-[90%] self-end items-end ml-auto text-right">
+            <div class="bg-[#1a202c] border border-white/10 rounded-2xl rounded-tr-none p-4 shadow-xl text-left">
+              <div class="text-sm md:text-base text-gray-200 leading-relaxed font-medium">
+                Fala rapaziada! Bilhete pronto pro jogo de abertura. Entrada confirmadíssima. 👇<br>
+                
+                <!-- Bilhete Borrado -->
+                <div class="relative mt-3 p-4 bg-black/50 rounded-lg border border-yellow-500/20 overflow-hidden">
+                  <div class="absolute inset-0 backdrop-blur-md bg-black/40 flex flex-col items-center justify-center z-10">
+                    <svg width="24" height="24" fill="none" stroke="#d4af37" stroke-width="2" class="mb-1"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                    <span class="text-[10px] text-yellow-500 font-bold tracking-widest uppercase">PALPITE OCULTO</span>
+                  </div>
+                  <div class="blur-[5px] select-none opacity-40">
+                    🏆 <strong id="chat-match-name">CARREGANDO...</strong><br>
+                    Mercado: Vitória do Mandante<br>
+                    Odd: 1.85<br>
+                    Gestão: 2% da banca.
+                  </div>
+                </div>
+
+              </div>
+              <div class="text-[10px] text-gray-400 mt-2 text-right">15:30</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Msg 2: Green (Admin enviando - DIREITA) -->
+        <div class="chat-msg" id="msg-2">
+          <div class="flex flex-col gap-1 max-w-[90%] self-end items-end ml-auto text-right">
+            <div class="bg-green-900/40 border border-green-500/40 rounded-2xl rounded-tr-none p-4 shadow-xl relative overflow-hidden text-left">
+              <div class="absolute right-0 top-0 w-32 h-32 bg-green-500/10 blur-2xl rounded-full"></div>
+              <div class="font-bebas text-3xl text-green-400 mb-2 relative z-10 drop-shadow-md">✅✅✅ GREEN PQP!!!</div>
+              <div class="text-sm md:text-base text-gray-200 font-bold relative z-10">
+                <span id="chat-green-text">Amassaram como previsto.</span> Quem foi com a gente já botou lucro no bolso! Faaaaaz o pix! 💸
+              </div>
+              <div class="text-[10px] text-green-200 mt-2 text-right">17:55</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Indicador de digitação do cliente -->
+        <div class="typing-indicator left" id="typing-ind-client">
+          <span></span><span></span><span></span>
+        </div>
+
+        <!-- Msg 3: Reação Membro (Cliente enviando - ESQUERDA) -->
+        <div class="chat-msg" id="msg-3">
+          <div class="flex flex-col gap-1 max-w-[85%] self-start items-start text-left">
+            <div class="bg-gray-800/80 border border-gray-600/40 rounded-2xl rounded-tl-none p-3 shadow-xl">
+              <div class="text-[10px] text-gray-400 mb-1 font-bold">Cliente VIP</div>
+              <div class="text-sm md:text-base text-white font-medium">Caralhooo vcs são foda! Já bati a meta da semana no primeiro jogo kkkkk</div>
+              <div class="text-[10px] text-gray-400 mt-1 text-right">18:02</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Botão Dinâmico aparece no fim -->
+        <div class="chat-msg mt-4 w-full" id="msg-4">
+          <a href="https://chat.whatsapp.com/D0TG9YZHe5c1ACdXKNg7UK" target="_blank" class="w-full block text-center btn-cta-green font-black uppercase text-sm md:text-base py-4 rounded-xl hover:scale-105 transition-transform shadow-lg">
+            DESBLOQUEAR PRÓXIMO PALPITE NO VIP FREE
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ESTATÍSTICAS -->
+<section class="py-12 px-4 relative z-10 overflow-hidden">
+  <div class="max-w-4xl mx-auto flex flex-col md:flex-row gap-6">
+    <div class="card-panel p-8 border-l-[6px] border-l-[#22c55e] flex-1 reveal-left">
+      <div class="font-lemon text-[11px] text-gray-400 mb-3 tracking-widest">LUCRO NA COPA</div>
+      <div class="font-bebas text-6xl text-[#22c55e] leading-none mb-2">+45.8x</div>
+      <div class="text-sm text-gray-200 font-bold">Nas eliminatórias multiplicamos bancas. Na Copa 2026 não será diferente.</div>
+    </div>
+    <div class="card-panel p-8 flex-1 reveal-right">
+      <div class="font-lemon text-[11px] text-gray-400 mb-4 tracking-widest">TAXA DE ACERTO (MÉDIA)</div>
+      <div class="font-bebas text-6xl gold-text leading-none mb-2">82%</div>
+      <div class="text-sm text-gray-200 font-bold">Focamos em qualidade, não quantidade. Jogos minuciosamente analisados.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 px-4 relative z-10 border-t border-yellow-900/50 bg-[#010204] reveal-up">
+  <div class="max-w-5xl mx-auto text-center flex flex-col items-center">
+    <div class="font-lemon text-2xl mb-4 gold-text">COPA .BET</div>
+    <p class="text-[10px] md:text-xs leading-relaxed text-gray-500 max-w-3xl mb-6 uppercase tracking-widest font-bold">
+      Apostar envolve risco financeiro. Nunca aposte valores que não pode perder. Plataforma destinada exclusivamente a maiores de 18 anos. Resultados passados não garantem lucros futuros.
+    </p>
+    <p class="text-xs md:text-sm text-yellow-600/70 font-bold uppercase tracking-widest bg-yellow-900/20 px-6 py-2 rounded-full border border-yellow-900/50">
+      © 2026 TODOS OS DIREITOS RESERVADOS À COPA BET.
+    </p>
+  </div>
+</footer>
+
+<script>
+  // 1. SISTEMA DINÂMICO DO PRÓXIMO JOGO (Um por vez absoluto)
+  const allMatches = [
+    { date: '2026-06-11T16:00:00-03:00', match: 'MÉXICO X ÁFRICA DO SUL' },
+    { date: '2026-06-11T23:00:00-03:00', match: 'REP. DA COREIA X TCHÉQUIA' },
+    { date: '2026-06-12T16:00:00-03:00', match: 'CANADÁ X BÓSNIA E HERZEGOVINA' },
+    { date: '2026-06-12T22:00:00-03:00', match: 'EUA X PARAGUAI' },
+    { date: '2026-06-13T16:00:00-03:00', match: 'CATAR X SUÍÇA' },
+    { date: '2026-06-13T19:00:00-03:00', match: 'BRASIL X MARROCOS' },
+    { date: '2026-06-13T22:00:00-03:00', match: 'HAITI X ESCÓCIA' },
+    { date: '2026-06-14T01:00:00-03:00', match: 'AUSTRÁLIA X TURQUIA' },
+    { date: '2026-06-14T14:00:00-03:00', match: 'ALEMANHA X CURAÇAU' },
+    { date: '2026-06-14T17:00:00-03:00', match: 'HOLANDA X JAPÃO' },
+    { date: '2026-06-14T20:00:00-03:00', match: 'COSTA DO MARFIM X EQUADOR' },
+    { date: '2026-06-14T23:00:00-03:00', match: 'SUÉCIA X TUNÍSIA' },
+    { date: '2026-06-15T13:00:00-03:00', match: 'ESPANHA X CABO VERDE' },
+    { date: '2026-06-15T16:00:00-03:00', match: 'BÉLGICA X EGITO' },
+    { date: '2026-06-15T19:00:00-03:00', match: 'ARÁBIA SAUDITA X URUGUAI' },
+    { date: '2026-06-15T22:00:00-03:00', match: 'IRÃ X NOVA ZELÂNDIA' },
+    { date: '2026-06-16T16:00:00-03:00', match: 'FRANÇA X SENEGAL' },
+    { date: '2026-06-16T19:00:00-03:00', match: 'IRAQUE X NORUEGA' },
+    { date: '2026-06-16T22:00:00-03:00', match: 'ARGENTINA X ARGÉLIA' },
+    { date: '2026-06-17T01:00:00-03:00', match: 'ÁUSTRIA X JORDÂNIA' },
+    { date: '2026-06-17T14:00:00-03:00', match: 'PORTUGAL X REP. DEM. DO CONGO' },
+    { date: '2026-06-17T17:00:00-03:00', match: 'INGLATERRA X CROÁCIA' },
+    { date: '2026-06-17T20:00:00-03:00', match: 'GANA X PANAMÁ' },
+    { date: '2026-06-17T21:00:00-03:00', match: 'UZBEQUISTÃO X COLÔMBIA' },
+    { date: '2026-06-18T13:00:00-03:00', match: 'TCHÉQUIA X ÁFRICA DO SUL' },
+    { date: '2026-06-18T16:00:00-03:00', match: 'SUÍÇA X BÓSNIA E HERZEGOVINA' },
+    { date: '2026-06-18T19:00:00-03:00', match: 'CANADÁ X CATAR' },
+    { date: '2026-06-18T22:00:00-03:00', match: 'MÉXICO X REP. DA COREIA' },
+    { date: '2026-06-19T16:00:00-03:00', match: 'EUA X AUSTRÁLIA' },
+    { date: '2026-06-19T19:00:00-03:00', match: 'ESCÓCIA X MARROCOS' },
+    { date: '2026-06-19T21:30:00-03:00', match: 'BRASIL X HAITI' },
+    { date: '2026-06-20T00:00:00-03:00', match: 'TURQUIA X PARAGUAI' },
+    { date: '2026-06-20T14:00:00-03:00', match: 'HOLANDA X SUÉCIA' },
+    { date: '2026-06-20T17:00:00-03:00', match: 'ALEMANHA X COSTA DO MARFIM' },
+    { date: '2026-06-20T21:00:00-03:00', match: 'EQUADOR X CURAÇAU' },
+    { date: '2026-06-20T23:00:00-03:00', match: 'TUNÍSIA X JAPÃO' },
+    { date: '2026-06-21T13:00:00-03:00', match: 'ESPANHA X ARÁBIA SAUDITA' },
+    { date: '2026-06-21T16:00:00-03:00', match: 'BÉLGICA X IRÃ' },
+    { date: '2026-06-21T19:00:00-03:00', match: 'URUGUAI X CABO VERDE' },
+    { date: '2026-06-21T22:00:00-03:00', match: 'NOVA ZELÂNDIA X EGITO' },
+    { date: '2026-06-22T14:00:00-03:00', match: 'ARGENTINA X ÁUSTRIA' },
+    { date: '2026-06-22T18:00:00-03:00', match: 'FRANÇA X IRAQUE' },
+    { date: '2026-06-22T21:00:00-03:00', match: 'NORUEGA X SENEGAL' },
+    { date: '2026-06-23T00:00:00-03:00', match: 'JORDÂNIA X ARGÉLIA' },
+    { date: '2026-06-23T14:00:00-03:00', match: 'PORTUGAL X UZBEQUISTÃO' },
+    { date: '2026-06-23T17:00:00-03:00', match: 'INGLATERRA X GANA' },
+    { date: '2026-06-23T20:00:00-03:00', match: 'PANAMÁ X CROÁCIA' },
+    { date: '2026-06-23T23:00:00-03:00', match: 'COLÔMBIA X REP. DEM. DO CONGO' },
+    { date: '2026-06-24T16:00:00-03:00', match: 'SUÍÇA X CANADÁ' },
+    { date: '2026-06-24T16:00:00-03:00', match: 'BÓSNIA E HERZEGOVINA X CATAR' },
+    { date: '2026-06-24T19:00:00-03:00', match: 'ESCÓCIA X BRASIL' },
+    { date: '2026-06-24T19:00:00-03:00', match: 'MARROCOS X HAITI' },
+    { date: '2026-06-24T22:00:00-03:00', match: 'TCHÉQUIA X MÉXICO' },
+    { date: '2026-06-24T22:00:00-03:00', match: 'ÁFRICA DO SUL X REP. DA COREIA' },
+    { date: '2026-06-25T17:00:00-03:00', match: 'EQUADOR X ALEMANHA' },
+    { date: '2026-06-25T17:00:00-03:00', match: 'CURAÇAU X COSTA DO MARFIM' },
+    { date: '2026-06-25T20:00:00-03:00', match: 'JAPÃO X SUÉCIA' },
+    { date: '2026-06-25T20:00:00-03:00', match: 'TUNÍSIA X HOLANDA' },
+    { date: '2026-06-25T23:00:00-03:00', match: 'TURQUIA X EUA' },
+    { date: '2026-06-25T23:00:00-03:00', match: 'PARAGUAI X AUSTRÁLIA' },
+    { date: '2026-06-26T16:00:00-03:00', match: 'NORUEGA X FRANÇA' },
+    { date: '2026-06-26T16:00:00-03:00', match: 'SENEGAL X IRAQUE' },
+    { date: '2026-06-26T21:00:00-03:00', match: 'CABO VERDE X ARÁBIA SAUDITA' },
+    { date: '2026-06-26T21:00:00-03:00', match: 'URUGUAI X ESPANHA' },
+    { date: '2026-06-27T00:00:00-03:00', match: 'EGITO X IRÃ' },
+    { date: '2026-06-27T00:00:00-03:00', match: 'NOVA ZELÂNDIA X BÉLGICA' },
+    { date: '2026-06-27T18:00:00-03:00', match: 'PANAMÁ X INGLATERRA' },
+    { date: '2026-06-27T18:00:00-03:00', match: 'CROÁCIA X GANA' },
+    { date: '2026-06-27T20:30:00-03:00', match: 'COLÔMBIA X PORTUGAL' },
+    { date: '2026-06-27T20:30:00-03:00', match: 'REP. DEM. DO CONGO X UZBEQUISTÃO' },
+    { date: '2026-06-27T23:00:00-03:00', match: 'ARGÉLIA X ÁUSTRIA' },
+    { date: '2026-06-27T23:00:00-03:00', match: 'JORDÂNIA X ARGENTINA' }
+  ];
+
+  const now = new Date();
+  
+  // Pula para o próximo jogo no exato minuto em que ele começar
+  const upcomingMatches = allMatches.filter(m => {
+    const matchTime = new Date(m.date);
+    return now < matchTime;
+  });
+
+  // Pega SOMENTE o próximo jogo da lista (1 jogo por vez)
+  const nextGame = upcomingMatches.slice(0, 1);
+
+  const banner = document.getElementById('dynamic-match-banner');
+  const matchList = document.getElementById('match-list');
+  
+  if(nextGame && nextGame.length > 0) {
+    const game = nextGame[0];
+    const matchDate = new Date(game.date);
+    const timeStr = matchDate.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+    
+    let dayStr = '';
+    const today = new Date();
+    const tomorrow = new Date(today);
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    
+    if(matchDate.getDate() === today.getDate() && matchDate.getMonth() === today.getMonth()) {
+      dayStr = 'HOJE ';
+    } else if(matchDate.getDate() === tomorrow.getDate() && matchDate.getMonth() === tomorrow.getMonth()) {
+      dayStr = 'AMANHÃ ';
+    } else {
+      dayStr = matchDate.getDate() + '/' + (matchDate.getMonth()+1) + ' ';
+    }
+
+    const isBrazil = game.match.includes('BRASIL');
+    
+    // Animação VIP para jogos do Brasil
+    if (isBrazil) {
+      banner.classList.remove('from-yellow-900/80', 'to-green-900/80', 'border-yellow-500/50', 'shadow-[0_0_30px_rgba(34,197,94,0.3)]');
+      banner.classList.add('brazil-mode');
+    }
+
+    matchList.innerHTML = `
+      <div class="bg-black/60 rounded-lg px-4 py-4 flex justify-between items-center border border-white/10 shadow-sm transition-colors">
+        <span class="font-bebas text-3xl md:text-4xl text-white tracking-wide ${isBrazil ? 'text-yellow-300 drop-shadow-[0_0_10px_rgba(255,215,0,0.8)]' : ''}">${game.match}</span>
+        <span class="${isBrazil ? 'text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.8)]' : 'text-green-400 drop-shadow-[0_0_8px_rgba(34,197,94,0.8)]'} font-bold ml-3 text-lg md:text-xl whitespace-nowrap">${dayStr}${timeStr}</span>
+      </div>
+    `;
+    banner.classList.remove('hidden');
+  }
+
+  // 1.5 ATUALIZAÇÃO DINÂMICA DO CHAT DE GREEN (Sempre o último jogo que acabou)
+  const pastMatches = allMatches.filter(m => {
+    const matchTime = new Date(m.date);
+    const endTime = new Date(matchTime.getTime() + 2 * 60 * 60 * 1000);
+    return now > endTime;
+  });
+
+  if (pastMatches.length > 0) {
+    const lastGame = pastMatches[pastMatches.length - 1];
+    const mandante = lastGame.match.split(' X ')[0];
+    
+    const chatMatchEl = document.getElementById('chat-match-name');
+    const chatGreenEl = document.getElementById('chat-green-text');
+    
+    if(chatMatchEl) chatMatchEl.innerText = lastGame.match;
+    if(chatGreenEl) chatGreenEl.innerText = `${mandante} amassou como previsto!`;
+  }
+
+  // 2. ANIMAÇÕES MULTIDIRECIONAIS DE REVEAL (INDO E VOLTANDO)
+  const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting) {
+        entry.target.classList.add('active');
+        
+        if(entry.target.id === 'chat-section' && !entry.target.hasAttribute('data-started')) {
+          entry.target.setAttribute('data-started', 'true');
+          startChatSequence();
+        }
+      } else {
+        // Ao sair da tela, remove a classe para que ao voltar a animação ocorra novamente
+        entry.target.classList.remove('active');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-scale').forEach(el => observer.observe(el));
+
+  // 3. SEQUÊNCIA ANIMADA DO CHAT
+  function startChatSequence() {
+    const typingAdmin = document.getElementById('typing-ind');
+    const typingClient = document.getElementById('typing-ind-client');
+    const msg1 = document.getElementById('msg-1');
+    const msg2 = document.getElementById('msg-2');
+    const msg3 = document.getElementById('msg-3');
+    const msg4 = document.getElementById('msg-4');
+
+    setTimeout(() => { typingAdmin.style.display = 'block'; }, 500);
+    setTimeout(() => { typingAdmin.style.display = 'none'; msg1.style.display = 'block'; }, 2500);
+    
+    setTimeout(() => { typingAdmin.style.display = 'block'; }, 4500);
+    setTimeout(() => { typingAdmin.style.display = 'none'; msg2.style.display = 'block'; }, 6500);
+    
+    setTimeout(() => { typingClient.style.display = 'block'; }, 8000);
+    setTimeout(() => { typingClient.style.display = 'none'; msg3.style.display = 'block'; }, 10000);
+
+    setTimeout(() => { msg4.style.display = 'block'; }, 11000);
+  }
+
+  // Parallax desativado para o mobile para evitar o bug de zoom na rolagem
+
+  // 5. SCRIPTS DE SEGURANÇA
+  document.addEventListener('touchstart', function(event) { if (event.touches.length > 1) event.preventDefault(); }, { passive: false });
+  let lastTouchEnd = 0;
+  document.addEventListener('touchend', function(event) {
+    const now = (new Date()).getTime();
+    if (now - lastTouchEnd <= 300) event.preventDefault();
+    lastTouchEnd = now;
+  }, false);
+  document.addEventListener('contextmenu', event => event.preventDefault());
+  setInterval(() => { debugger; }, 1000);
+</script>
+
+</body>
+</html>
