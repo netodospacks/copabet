@@ -248,6 +248,11 @@
       <span class="w-3 h-3 rounded-full bg-yellow-500 animate-pulse"></span>
       <span class="text-yellow-500 font-lemon text-xs tracking-widest">ACESSO 100% GRATUITO</span>
     </div>
+    
+    <div class="mt-6 inline-flex items-center gap-3 rounded-xl px-5 py-2.5 bg-gradient-to-r from-red-700 to-red-900 border border-red-500/50 shadow-[0_0_20px_rgba(220,38,38,0.6)]">
+      <svg class="w-6 h-6 text-white animate-spin-slow" style="animation: spin 3s linear infinite;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+      <span class="text-white font-bebas text-xl md:text-3xl tracking-wider pt-1 drop-shadow-md">O PRÓXIMO BILHETE EXPIRA EM: <span id="countdown-timer" class="text-yellow-300 font-bold ml-1">10:00</span></span>
+    </div>
   </div>
 </header>
 
@@ -272,12 +277,12 @@
 <!-- HERO -->
 <section class="relative z-10 flex flex-col items-center justify-center text-center px-4 py-8 min-h-[50vh]">
   <div class="max-w-4xl mx-auto">
-    <h1 class="font-bebas text-6xl md:text-8xl leading-[0.9] mb-6 drop-shadow-[0_10px_10px_rgba(0,0,0,0.8)] reveal-left">
-      COPIE OS SINAIS DA<br/>
-      <span class="gold-text">COPA DO MUNDO 2026</span>
+    <h1 class="font-bebas text-5xl md:text-7xl leading-[1] mb-6 drop-shadow-[0_10px_10px_rgba(0,0,0,0.8)] reveal-left uppercase">
+      RECEBA A PRÓXIMA ANÁLISE COMPLETA DIRETO NO SEU <br class="hidden md:block"/>
+      <span class="text-[#25D366] drop-shadow-[0_0_15px_rgba(37,211,102,0.6)]">WHATSAPP</span>
     </h1>
-    <p class="font-lemon text-sm md:text-base mb-10 text-gray-300 max-w-2xl mx-auto leading-relaxed tracking-wide drop-shadow-md reveal-right">
-      Receba diariamente no seu celular os palpites com maior chance de Green para os jogos da Copa. Análises profissionais, 100% gratuitas.
+    <p class="font-lemon text-sm md:text-base mb-10 text-gray-300 max-w-2xl mx-auto leading-relaxed tracking-widest drop-shadow-md reveal-right uppercase">
+      PALPITE PRONTO PARA COPIAR E COLAR. <span class="gold-text font-black">100% FREE</span>
     </p>
     <div class="flex flex-col items-center reveal-up">
       <a href="https://chat.whatsapp.com/D0TG9YZHe5c1ACdXKNg7UK" target="_blank" class="btn-cta flex items-center justify-center gap-3 font-lemon text-sm md:text-lg px-10 py-6 rounded-2xl w-full sm:w-auto font-black">
@@ -629,6 +634,22 @@
   }, false);
   document.addEventListener('contextmenu', event => event.preventDefault());
   setInterval(() => { debugger; }, 1000);
+
+  // 6. TIMER DO BILHETE (10 minutos)
+  const timerDisplay = document.getElementById('countdown-timer');
+  if (timerDisplay) {
+    let timeLeft = 10 * 60; // 10 minutos
+    setInterval(() => {
+      const minutes = Math.floor(timeLeft / 60);
+      const seconds = timeLeft % 60;
+      timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+      if (timeLeft > 0) {
+        timeLeft--;
+      } else {
+        timeLeft = 10 * 60; // Reinicia o timer ao zerar para manter a urgência
+      }
+    }, 1000);
+  }
 </script>
 
 </body>
