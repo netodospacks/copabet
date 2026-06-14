@@ -161,12 +161,63 @@
   .logo-wrapper {
     width: 250px;
     max-width: 65vw;
-    /* Empurra a logo 35px para baixo, longe do topo */
-    margin: 35px auto -50px;
+    margin: 20px auto 10px;
     position: relative;
     display: flex;
     align-items: center;
     justify-content: center;
+  }
+
+  /* SWIPE TO ENTER BUTTON */
+  .swipe-container {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    height: 64px;
+    border-radius: 100px;
+    background: linear-gradient(135deg, #064e3b, #065f46);
+    border: 2px solid rgba(34,197,94,0.5);
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(34,197,94,0.35);
+    cursor: pointer;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .swipe-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: rgba(255,255,255,0.75);
+    font-family: 'Bebas Neue', cursive;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    pointer-events: none;
+    transition: opacity 0.2s;
+    padding-left: 60px;
+  }
+  .swipe-ball {
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    box-shadow: 0 0 18px rgba(34,197,94,0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    cursor: grab;
+    transition: background 0.3s;
+  }
+  .swipe-ball:active { cursor: grabbing; }
+  .swipe-ball svg { pointer-events: none; }
+  .swipe-container.success .swipe-ball {
+    background: linear-gradient(135deg, #fff, #d1fae5);
   }
   .logo-wrapper img { 
     width: 100%; 
@@ -235,59 +286,51 @@
 <div class="particles3"></div>
 
 <!-- HEADER -->
-<header class="pt-2 pb-2 relative z-10 reveal-scale active">
-  <div class="max-w-5xl mx-auto px-4 flex flex-col items-center gap-0">
-    
-    <div class="relative flex items-center justify-center">
-      <div class="logo-wrapper z-10">
-        <img src="LOGO2.PNG" alt="Copa Bet Logo"/>
-      </div>
-    </div>
-
-    <div class="inline-flex items-center gap-2 rounded-full px-6 py-2 border border-yellow-600/40 bg-black/60 backdrop-blur-md shadow-lg">
-      <span class="w-3 h-3 rounded-full bg-yellow-500 animate-pulse"></span>
-      <span class="text-yellow-500 font-lemon text-xs tracking-widest">ACESSO 100% GRATUITO</span>
-    </div>
-    
-    <div class="mt-6 inline-flex items-center gap-3 rounded-xl px-5 py-2.5 bg-gradient-to-r from-red-700 to-red-900 border border-red-500/50 shadow-[0_0_20px_rgba(220,38,38,0.6)]">
-      <svg class="w-6 h-6 text-white animate-spin-slow" style="animation: spin 3s linear infinite;" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-      <span class="text-white font-bebas text-xl md:text-3xl tracking-wider pt-1 drop-shadow-md">O PRÓXIMO BILHETE EXPIRA EM: <span id="countdown-timer" class="text-yellow-300 font-bold ml-1">10:00</span></span>
+<header class="pt-4 pb-4 relative z-10 reveal-scale active">
+  <div class="max-w-5xl mx-auto px-4 flex flex-col items-center">
+    <div class="inline-flex items-center gap-3 rounded-xl px-5 py-2.5 bg-gradient-to-r from-red-700 to-red-900 border border-red-500/50 shadow-[0_0_20px_rgba(220,38,38,0.6)]">
+      <svg style="animation: spin 3s linear infinite; width:22px; height:22px;" fill="none" stroke="white" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+      <span class="text-white font-bebas text-xl md:text-2xl tracking-wider pt-1 drop-shadow-md">O PRÓXIMO BILHETE EXPIRA EM: <span id="countdown-timer" class="text-yellow-300">10:00</span></span>
     </div>
   </div>
 </header>
 
-<!-- BANNER DINÂMICO DE PRÓXIMO JOGO ÚNICO -->
-<section class="relative z-10 px-4 pt-4 pb-2 reveal-up">
-  <div class="max-w-3xl mx-auto">
-    <div id="dynamic-match-banner" class="hidden rounded-2xl bg-gradient-to-r from-yellow-900/80 to-green-900/80 border border-yellow-500/50 p-6 text-center backdrop-blur-md shadow-[0_0_30px_rgba(34,197,94,0.3)]">
-      <div class="inline-block bg-red-600 text-white font-bebas px-3 py-1 rounded mb-4 text-lg animate-pulse shadow-md">🚨 PRÓXIMO JOGO DA COPA</div>
-      
-      <div id="match-list" class="flex flex-col gap-2 mb-5 text-left mx-auto max-w-sm w-full">
-        <!-- JS injeta o único próximo jogo aqui -->
-      </div>
-      
-      <p class="font-lemon text-xs md:text-sm text-yellow-300 mb-4 tracking-wide drop-shadow-sm">Receba o bilhete pronto para essa partida!</p>
-      <a href="https://chat.whatsapp.com/D0TG9YZHe5c1ACdXKNg7UK" target="_blank" class="inline-flex items-center justify-center gap-2 bg-green-500 hover:bg-green-400 text-black font-black uppercase px-6 py-4 rounded-xl transition-all w-full sm:w-auto shadow-lg hover:scale-105">
-        PEGAR PALPITE AGORA
-      </a>
-    </div>
-  </div>
-</section>
-
 <!-- HERO -->
-<section class="relative z-10 flex flex-col items-center justify-center text-center px-4 py-8 min-h-[50vh]">
+<section class="relative z-10 flex flex-col items-center justify-center text-center px-4 pt-6 pb-4">
   <div class="max-w-4xl mx-auto">
-    <h1 class="font-bebas text-5xl md:text-7xl leading-[1] mb-6 drop-shadow-[0_10px_10px_rgba(0,0,0,0.8)] reveal-left uppercase">
+    <h1 class="font-bebas text-5xl md:text-7xl leading-[1] mb-5 drop-shadow-[0_10px_10px_rgba(0,0,0,0.8)] reveal-left uppercase">
       RECEBA A PRÓXIMA ANÁLISE COMPLETA DIRETO NO SEU <br class="hidden md:block"/>
       <span class="text-[#25D366] drop-shadow-[0_0_15px_rgba(37,211,102,0.6)]">WHATSAPP</span>
     </h1>
-    <p class="font-lemon text-sm md:text-base mb-10 text-gray-300 max-w-2xl mx-auto leading-relaxed tracking-widest drop-shadow-md reveal-right uppercase">
+    <p class="font-lemon text-sm md:text-base mb-2 text-gray-300 max-w-2xl mx-auto leading-relaxed tracking-widest drop-shadow-md reveal-right uppercase">
       PALPITE PRONTO PARA COPIAR E COLAR. <span class="gold-text font-black">100% FREE</span>
     </p>
-    <div class="flex flex-col items-center reveal-up">
-      <a href="https://chat.whatsapp.com/D0TG9YZHe5c1ACdXKNg7UK" target="_blank" class="btn-cta flex items-center justify-center gap-3 font-lemon text-sm md:text-lg px-10 py-6 rounded-2xl w-full sm:w-auto font-black">
-        🟢 QUERO ENTRAR NO GRUPO GRÁTIS
-      </a>
+  </div>
+</section>
+
+<!-- BANNER DINÂMICO DE PRÓXIMO JOGO ÚNICO -->
+<section class="relative z-10 px-4 pt-4 pb-8 reveal-up">
+  <div class="max-w-3xl mx-auto">
+    <div id="dynamic-match-banner" class="hidden rounded-2xl bg-gradient-to-r from-yellow-900/80 to-green-900/80 border border-yellow-500/50 p-6 text-center backdrop-blur-md shadow-[0_0_30px_rgba(34,197,94,0.3)]">
+      <div class="inline-block bg-red-600 text-white font-bebas px-3 py-1 rounded mb-4 text-lg animate-pulse shadow-md">🚨 PRÓXIMO JOGO DA COPA</div>
+
+      <div id="match-list" class="flex flex-col gap-2 mb-6 text-left mx-auto max-w-sm w-full">
+        <!-- JS injeta o único próximo jogo aqui -->
+      </div>
+
+      <!-- SWIPE TO ENTER -->
+      <div class="flex flex-col items-center gap-2">
+        <p class="font-lemon text-[10px] text-yellow-300/70 tracking-widest uppercase mb-1">Arraste para entrar no grupo</p>
+        <div class="swipe-container" id="swipe-container">
+          <div class="swipe-ball" id="swipe-ball">
+            <svg width="22" height="22" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div class="swipe-text" id="swipe-text">
+            ENTRE NO NOSSO GRUPO
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -320,8 +363,8 @@
 
     <div class="max-w-2xl mx-auto card-panel p-0 overflow-hidden border border-yellow-600/30 flex flex-col reveal-up" id="chat-section">
       <div class="px-5 py-4 bg-black/80 border-b border-white/5 flex items-center gap-4">
-        <div class="w-12 h-12 rounded-full border-2 border-yellow-500/80 overflow-hidden flex items-center justify-center bg-[#05080f]">
-          <img src="LOGO.PNG" class="w-full h-full object-cover scale-110" alt="Logo Icon"/>
+        <div class="w-12 h-12 flex items-center justify-center mt-2">
+          <img src="LOGO2.PNG" class="w-full h-full object-contain mix-blend-screen" alt="Logo Icon"/>
         </div>
         <div>
           <div class="font-lemon text-xs md:text-sm text-white tracking-widest">COPA BET FREE</div>
@@ -638,17 +681,77 @@
   // 6. TIMER DO BILHETE (10 minutos)
   const timerDisplay = document.getElementById('countdown-timer');
   if (timerDisplay) {
-    let timeLeft = 10 * 60; // 10 minutos
+    let timeLeft = 10 * 60;
     setInterval(() => {
       const minutes = Math.floor(timeLeft / 60);
       const seconds = timeLeft % 60;
       timerDisplay.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-      if (timeLeft > 0) {
-        timeLeft--;
-      } else {
-        timeLeft = 10 * 60; // Reinicia o timer ao zerar para manter a urgência
-      }
+      timeLeft > 0 ? timeLeft-- : (timeLeft = 10 * 60);
     }, 1000);
+  }
+
+  // 7. SWIPE TO ENTER (arraste para entrar no grupo)
+  const swipeContainer = document.getElementById('swipe-container');
+  const swipeBall = document.getElementById('swipe-ball');
+  const swipeText = document.getElementById('swipe-text');
+  const WHATSAPP_URL = 'https://chat.whatsapp.com/D0TG9YZHe5c1ACdXKNg7UK';
+
+  if (swipeContainer && swipeBall) {
+    let isDragging = false;
+    let startX = 0;
+    let currentX = 0;
+
+    function getMaxX() {
+      return swipeContainer.offsetWidth - swipeBall.offsetWidth - 12;
+    }
+
+    function onStart(e) {
+      isDragging = true;
+      startX = e.type === 'mousedown' ? e.clientX : e.touches[0].clientX;
+      swipeBall.style.transition = 'none';
+    }
+
+    function onMove(e) {
+      if (!isDragging) return;
+      const clientX = e.type === 'mousemove' ? e.clientX : e.touches[0].clientX;
+      currentX = Math.max(0, Math.min(clientX - startX, getMaxX()));
+      swipeBall.style.transform = `translateX(${currentX}px)`;
+      const progress = currentX / getMaxX();
+      if (swipeText) swipeText.style.opacity = Math.max(0, 1 - progress * 2);
+    }
+
+    function onEnd() {
+      if (!isDragging) return;
+      isDragging = false;
+      const maxX = getMaxX();
+      if (currentX >= maxX * 0.82) {
+        swipeBall.style.transition = 'transform 0.25s ease';
+        swipeBall.style.transform = `translateX(${maxX}px)`;
+        swipeContainer.classList.add('success');
+        setTimeout(() => {
+          window.open(WHATSAPP_URL, '_blank');
+          setTimeout(() => {
+            swipeBall.style.transition = 'transform 0.5s ease';
+            swipeBall.style.transform = 'translateX(0)';
+            if (swipeText) swipeText.style.opacity = '1';
+            swipeContainer.classList.remove('success');
+            currentX = 0;
+          }, 500);
+        }, 250);
+      } else {
+        swipeBall.style.transition = 'transform 0.3s ease';
+        swipeBall.style.transform = 'translateX(0)';
+        if (swipeText) swipeText.style.opacity = '1';
+        currentX = 0;
+      }
+    }
+
+    swipeBall.addEventListener('mousedown', onStart);
+    swipeBall.addEventListener('touchstart', onStart, { passive: true });
+    document.addEventListener('mousemove', onMove);
+    document.addEventListener('touchmove', onMove, { passive: true });
+    document.addEventListener('mouseup', onEnd);
+    document.addEventListener('touchend', onEnd);
   }
 </script>
 
